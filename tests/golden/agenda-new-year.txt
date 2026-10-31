@@ -1,0 +1,14 @@
+set-option buffer celorga_agenda_targets '' '' '' '' '' '' '' '' '' ''
+set-option buffer celorga_agenda_today_line 0
+set-option buffer celorga_agenda_alltags 'home' 'report' 'work'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 29 December 2026 – 4 January 2027                         │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Tuesday 29 December
+ ▌Wednesday 30 December
+ ▌Thursday 31 December
+ ▌Friday 1 January
+ ▌Saturday 2 January
+ ▌Sunday 3 January
+ ▌Monday 4 January

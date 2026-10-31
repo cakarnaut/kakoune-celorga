@@ -1,0 +1,12 @@
+* TODO Due soon
+DEADLINE: <2026-10-04 Sun>
+* TODO Due after the week
+DEADLINE: <2026-10-11 Sun>
+* TODO Short warning
+DEADLINE: <2026-10-08 Thu -2d>
+* TODO Due far away
+DEADLINE: <2026-10-20 Tue>
+* DONE Finished deadline
+DEADLINE: <2026-10-03 Sat>
+* TODO Repeating, past
+DEADLINE: <2026-09-29 Tue +1w>

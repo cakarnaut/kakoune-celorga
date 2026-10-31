@@ -1,0 +1,23 @@
+set-option buffer celorga_agenda_targets '' '' '' '' 'FIX/work.org:12' 'FIX/work.org:2' 'FIX/work.org:8' 'FIX/home/home.org:2' 'FIX/work.org:6' '' 'FIX/work.org:4' 'FIX/home/home.org:6' '' 'FIX/home/home.org:4' '' 'FIX/work.org:6' '' '' ''
+set-option buffer celorga_agenda_today_line 4
+set-option buffer celorga_agenda_alltags 'home' 'report' 'work'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Ajanda · 1 – 7 Ekim 2026                                           │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Perşembe 1 Ekim · bugün
+   14:00        IN_PROGRESS Timed meeting                 :work:  work
+                TODO Write the report              :work:report:  work
+   3g geçti     TODO Overdue deadline                     :work:  work
+   2g gecikti   TODO Pay the bill                         :home:  home
+   3g kaldı     TODO Hand in                              :work:  work
+ ▌Cuma 2 Ekim
+   09:30        TODO Appendix table                :work:report:  work
+                CANCELED Dentist                          :home:  home
+ ▌Cumartesi 3 Ekim
+   10:15        TODO Doctor                               :home:  home
+ ▌Pazar 4 Ekim
+   son tarih    TODO Hand in                              :work:  work
+ ▌Pazartesi 5 Ekim
+ ▌Salı 6 Ekim
+ ▌Çarşamba 7 Ekim

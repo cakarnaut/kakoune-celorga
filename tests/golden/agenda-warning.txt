@@ -1,0 +1,14 @@
+set-option buffer celorga_agenda_targets '' '' '' '' 'FIX/w.org:11' 'FIX/w.org:1' 'FIX/w.org:3' '' '' 'FIX/w.org:9'
+set-option buffer celorga_agenda_today_line 4
+set-option buffer celorga_agenda_alltags
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 1 – 3 October 2026                                        │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Thursday 1 October · today
+   2d overdue   TODO Repeating, past                                 w
+   in 3d        TODO Due soon                                        w
+   in 10d       TODO Due after the week                              w
+ ▌Friday 2 October
+ ▌Saturday 3 October
+   deadline     DONE Finished deadline                               w

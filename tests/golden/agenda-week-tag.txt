@@ -1,0 +1,17 @@
+set-option buffer celorga_agenda_targets '' '' '' '' 'FIX/home/home.org:2' '' 'FIX/home/home.org:6' '' 'FIX/home/home.org:4' '' '' '' ''
+set-option buffer celorga_agenda_today_line 4
+set-option buffer celorga_agenda_alltags 'home' 'report' 'work'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 1 – 7 October 2026                          filter :home: │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Thursday 1 October · today
+   2d late      TODO Pay the bill                         :home:  home
+ ▌Friday 2 October
+                CANCELED Dentist                          :home:  home
+ ▌Saturday 3 October
+   10:15        TODO Doctor                               :home:  home
+ ▌Sunday 4 October
+ ▌Monday 5 October
+ ▌Tuesday 6 October
+ ▌Wednesday 7 October

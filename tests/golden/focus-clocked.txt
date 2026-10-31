@@ -1,0 +1,16 @@
+set-option buffer celorga_focus_targets '' 'task:28' '' '' '' '' '' '' '' ''
+set-option global celorga_focus_line 28
+set-option global celorga_focus_title 'Clocked without effort'
+set-option global celorga_focus_parent 1
+set-option buffer celorga_focus_cursor 2
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Clocked without effort                           14:22 · Fri 9 Oct │
+╰────────────────────────────────────────────────────────────────────╯
+  PATH      focus.org › Personal                                :home:
+  EFFORT    — (set with e) · 1h30m clocked
+
+  (no checklist, subtasks or log)
+
+  <ret> check/finish · F open subtask · e effort · d done · n note
+  o open in file · u parent task · q close

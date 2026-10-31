@@ -1,0 +1,17 @@
+set-option buffer celorga_focus_targets '' 'task:32' '' '' '' '' '' '' '' '' ''
+set-option global celorga_focus_line 32
+set-option global celorga_focus_title 'Finished with a deadline'
+set-option global celorga_focus_parent 1
+set-option buffer celorga_focus_cursor 2
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ DONE Finished with a deadline                    14:22 · Fri 9 Oct │
+╰────────────────────────────────────────────────────────────────────╯
+  PATH      focus.org › Personal                                :home:
+  DEADLINE  Thu 1 Oct
+  EFFORT    — (set with e)
+
+  (no checklist, subtasks or log)
+
+  <ret> check/finish · F open subtask · e effort · d done · n note
+  o open in file · u parent task · q close

@@ -1,0 +1,40 @@
+* TODO With checklist :x:
+SCHEDULED: <2026-10-01 Thu>
+- [X] one
+- [ ] two
+* TODO With effort
+SCHEDULED: <2026-10-01 Thu 09:00>
+:PROPERTIES:
+:Effort: 1:00
+:END:
+:LOGBOOK:
+CLOCK: [2026-09-30 Wed 10:00]--[2026-09-30 Wed 10:45] =>  0:45
+:END:
+* TODO Both
+SCHEDULED: <2026-10-02 Fri>
+:PROPERTIES:
+:Effort: 0:30
+:END:
+:LOGBOOK:
+CLOCK: [2026-09-30 Wed 10:00]--[2026-09-30 Wed 10:50] =>  0:50
+:END:
+- [X] a
+* DONE Finished with checklist
+SCHEDULED: <2026-10-01 Thu>
+- [X] ok
+* TODO Clocked only
+SCHEDULED: <2026-10-02 Fri>
+:LOGBOOK:
+CLOCK: [2026-09-30 Wed 10:00]--[2026-09-30 Wed 10:20] =>  0:20
+:END:
+* TODO Not started [/]
+SCHEDULED: <2026-10-02 Fri>
+- [ ] a
+- [ ] b
+- [ ] c
+* TODO Almost [/]
+SCHEDULED: <2026-10-02 Fri>
+- [X] a
+- [X] b
+- [X] c
+- [ ] d

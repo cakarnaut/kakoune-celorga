@@ -1,0 +1,10 @@
+set-option buffer celorga_agenda_targets '' '' '' '' '' ''
+set-option buffer celorga_agenda_today_line 0
+set-option buffer celorga_agenda_alltags 'home' 'report' 'work'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 8 – 10 October 2026                                       │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Thursday 8 October
+ ▌Friday 9 October
+ ▌Saturday 10 October

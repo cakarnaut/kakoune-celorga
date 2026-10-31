@@ -1,0 +1,36 @@
+set-option buffer celorga_focus_targets '' 'task:2' '' '' '' '' '' '' '' '' 'cb:18' 'cb:19' 'cb:20' 'cb:21' 'li:22' '' '' '' 'task:23' 'task:24' '' '' '' 'log:13' 'log:11' 'log:8' '' '' '' ''
+set-option global celorga_focus_line 2
+set-option global celorga_focus_title 'Plan the birthday party'
+set-option global celorga_focus_parent 1
+set-option buffer celorga_focus_cursor 13
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ IN_PROGRESS Plan the birthday party              14:22 · Cum 9 Eki │
+╰────────────────────────────────────────────────────────────────────╯
+  YER       focus.org › Personal                          :home:party:
+  İLERLEME  [██████████░░░░░░░░░░] 2/4  %50
+  PLAN      bugün 14:00–16:00
+  SON       Pzt 12 Eki (3 gün kaldı)
+  EFOR      [█████████░░░░░░░░░░░] 55m / 2h  %46
+
+┌─ CHECKLIST 2/4 ────────────────────────────────────────────────────┐
+│ [X] Guest list                                                     │
+│ [X] Café booking                                                   │
+│ [ ] Order the cake                                                 │
+│   [-] Ask about diets                                              │
+│   • plain item                                                     │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ ALT GÖREVLER 1/2 ─────────────────────────────────────────────────┐
+│ • TODO Buy decorations                                             │
+│ • DONE Playlist                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ KAYIT ────────────────────────────────────────────────────────────┐
+│ 09.10 14:18  Zoë wants a gluten-free cake                          │
+│ 08.10 18:00  Café deposit paid                                     │
+│ 08.10 09:00  IN_PROGRESS ← TODO                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+  <ret> işaretle/bitir · F alt göreve geç · e efor · d bitti · n not
+  o dosyada aç · u üst görev · q kapat

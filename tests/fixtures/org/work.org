@@ -1,0 +1,13 @@
+#+FILETAGS: :work:
+* TODO Write the report :report:
+SCHEDULED: <2026-10-01 Thu>
+** TODO Appendix table
+SCHEDULED: <2026-10-02 Fri 09:30>
+* TODO Hand in
+DEADLINE: <2026-10-04 Sun>
+* TODO Overdue deadline
+DEADLINE: <2026-09-28 Mon>
+* DONE Finished
+CLOSED: <2026-09-30 Wed 10:00> SCHEDULED: <2026-09-30 Wed>
+* IN_PROGRESS Timed meeting
+SCHEDULED: <2026-10-01 Thu 14:00>

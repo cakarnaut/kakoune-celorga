@@ -1,0 +1,20 @@
+set-option buffer celorga_focus_targets '' 'task:25' '' '' '' '' '' '' '' 'cb:27' '' '' '' ''
+set-option global celorga_focus_line 25
+set-option global celorga_focus_title 'Late task'
+set-option global celorga_focus_parent 1
+set-option buffer celorga_focus_cursor 10
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ TODO Late task                                   14:22 · Fri 9 Oct │
+╰────────────────────────────────────────────────────────────────────╯
+  PATH      focus.org › Personal                                :home:
+  PROGRESS  [░░░░░░░░░░░░░░░░░░░░] 0/1  0%
+  PLAN      Mon 5 Oct (4 days ago), late
+  EFFORT    — (set with e)
+
+┌─ CHECKLIST 0/1 ────────────────────────────────────────────────────┐
+│ [ ] single item                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+  <ret> check/finish · F open subtask · e effort · d done · n note
+  o open in file · u parent task · q close

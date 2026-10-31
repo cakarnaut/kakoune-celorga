@@ -1,0 +1,36 @@
+* Personal :home:
+** IN_PROGRESS Plan the birthday party :party:
+SCHEDULED: <2026-10-09 Fri 14:00-16:00> DEADLINE: <2026-10-12 Mon>
+:PROPERTIES:
+:Effort: 2:00
+:END:
+:LOGBOOK:
+- State "IN_PROGRESS" from "TODO" <2026-10-08 Thu 09:00>
+CLOCK: [2026-10-09 Fri 14:00]--[2026-10-09 Fri 14:30] =>  0:30
+CLOCK: [2026-10-09 Fri 15:00]--[2026-10-09 Fri 15:25] =>  0:25
+- CLOSING NOTE <2026-10-08 Thu 18:00> \\
+  Café deposit paid
+- Note taken on [2026-10-09 Fri 14:18] \\
+  Zoë wants a gluten-free
+  cake
+:END:
+General notes for the party.
+- [X] Guest list
+- [x] Café booking
+- [ ] Order the cake
+  - [-] Ask about diets
+  - plain item
+*** TODO Buy decorations
+*** DONE Playlist
+** TODO Late task
+SCHEDULED: <2026-10-05 Mon>
+- [ ] single item
+** Clocked without effort
+:LOGBOOK:
+CLOCK: [2026-10-01 Thu 10:00]--[2026-10-01 Thu 11:30] =>  1:30
+:END:
+** DONE Finished with a deadline
+DEADLINE: <2026-10-01 Thu>
+** Empty heading
+** TODO Routine
+DEADLINE: <2026-10-31 Sat .+2w> SCHEDULED: <2026-10-05 Mon 07:30 +1d>

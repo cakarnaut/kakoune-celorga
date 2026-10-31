@@ -1,0 +1,21 @@
+set-option buffer celorga_agenda_targets '' '' '' '' 'FIX/p.org:5' 'FIX/p.org:5' 'FIX/p.org:1' 'FIX/p.org:1' 'FIX/p.org:22' '' 'FIX/p.org:13' 'FIX/p.org:13' 'FIX/p.org:25' 'FIX/p.org:30' 'FIX/p.org:30' 'FIX/p.org:35' 'FIX/p.org:35'
+set-option buffer celorga_agenda_today_line 4
+set-option buffer celorga_agenda_alltags 'x'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 1 – 2 October 2026                                        │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Thursday 1 October · today
+   09:00        TODO With effort                                     p
+                ███████████████░░░░░ 45m / 1h
+                TODO With checklist                             :x:  p
+                ██████████░░░░░░░░░░ 1/2 50%
+                DONE Finished with checklist                         p
+ ▌Friday 2 October
+                TODO Both                                            p
+                ████████████████████ 1/1 100% · 50m / 30m
+                TODO Clocked only                                    p
+                TODO Not started [/]                                 p
+                ░░░░░░░░░░░░░░░░░░░░ 0/3 0%
+                TODO Almost [/]                                      p
+                ███████████████░░░░░ 3/4 75%

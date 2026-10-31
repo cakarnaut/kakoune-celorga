@@ -1,0 +1,26 @@
+set-option buffer celorga_agenda_targets '' '' '' '' 'FIX/work.org:12' 'FIX/work.org:2' '' 'FIX/work.org:4' 'FIX/home/home.org:6' '' 'FIX/home/home.org:4' 'FIX/work.org:8' 'FIX/home/home.org:2' 'FIX/work.org:2' 'FIX/work.org:12' 'FIX/work.org:4' 'FIX/work.org:6' '' 'FIX/work.org:6' '' '' ''
+set-option buffer celorga_agenda_today_line 10
+set-option buffer celorga_agenda_alltags 'home' 'report' 'work'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 1 – 7 October 2026                                        │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Thursday 1 October
+   14:00        IN_PROGRESS Timed meeting                 :work:  work
+                TODO Write the report              :work:report:  work
+ ▌Friday 2 October
+   09:30        TODO Appendix table                :work:report:  work
+                CANCELED Dentist                          :home:  home
+ ▌Saturday 3 October · today
+   10:15        TODO Doctor                               :home:  home
+   5d overdue   TODO Overdue deadline                     :work:  work
+   4d late      TODO Pay the bill                         :home:  home
+   2d late      TODO Write the report              :work:report:  work
+   2d late      IN_PROGRESS Timed meeting                 :work:  work
+   1d late      TODO Appendix table                :work:report:  work
+   in 1d        TODO Hand in                              :work:  work
+ ▌Sunday 4 October
+   deadline     TODO Hand in                              :work:  work
+ ▌Monday 5 October
+ ▌Tuesday 6 October
+ ▌Wednesday 7 October

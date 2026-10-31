@@ -1,0 +1,12 @@
+set-option buffer celorga_agenda_targets '' '' '' 'FIX/work.org:2' 'FIX/work.org:4' 'FIX/work.org:6' 'FIX/work.org:8' 'FIX/work.org:12'
+set-option buffer celorga_agenda_today_line 4
+set-option buffer celorga_agenda_alltags 'home' 'report' 'work'
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Open TODOs · 5                                       filter :work: │
+╰────────────────────────────────────────────────────────────────────╯
+   TODO Write the report                           :work:report:  work
+   TODO Appendix table                             :work:report:  work
+   TODO Hand in                                           :work:  work
+   TODO Overdue deadline                                  :work:  work
+   IN_PROGRESS Timed meeting                              :work:  work

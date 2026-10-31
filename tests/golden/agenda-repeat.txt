@@ -1,0 +1,33 @@
+set-option buffer celorga_agenda_targets '' '' '' '' 'FIX/r.org:1' 'FIX/r.org:13' '' 'FIX/r.org:9' '' 'FIX/r.org:11' '' 'FIX/r.org:3' 'FIX/r.org:1' 'FIX/r.org:9' 'FIX/r.org:11' 'FIX/r.org:5' '' 'FIX/r.org:1' 'FIX/r.org:7' 'FIX/r.org:13' '' 'FIX/r.org:1' 'FIX/r.org:5' 'FIX/r.org:7' 'FIX/r.org:13' '' 'FIX/r.org:1' 'FIX/r.org:7' 'FIX/r.org:13'
+set-option buffer celorga_agenda_today_line 11
+set-option buffer celorga_agenda_alltags
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ Agenda · 28 September – 4 October 2026                             │
+╰────────────────────────────────────────────────────────────────────╯
+ ▌Monday 28 September
+   07:30        TODO Workout                                         r
+                DONE Finished routine                                r
+ ▌Tuesday 29 September
+                TODO One-off                                         r
+ ▌Wednesday 30 September
+   deadline     TODO Taxes                                           r
+ ▌Thursday 1 October · today
+                TODO Report                                          r
+   3d late      TODO Workout                                         r
+   2d late      TODO One-off                                         r
+   1d overdue   TODO Taxes                                           r
+   in 2d        TODO Bill                                            r
+ ▌Friday 2 October
+   07:30        TODO Workout                                         r
+                TODO Drink water                                     r
+                DONE Finished routine                                r
+ ▌Saturday 3 October
+   07:30        TODO Workout                                         r
+   deadline     TODO Bill                                            r
+                TODO Drink water                                     r
+                DONE Finished routine                                r
+ ▌Sunday 4 October
+   07:30        TODO Workout                                         r
+                TODO Drink water                                     r
+                DONE Finished routine                                r

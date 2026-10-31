@@ -1,0 +1,14 @@
+* TODO Workout
+SCHEDULED: <2026-09-28 Mon 07:30 +1d>
+* TODO Report
+SCHEDULED: <2026-10-01 Thu +1w>
+* TODO Bill
+DEADLINE: <2026-10-03 Sat +1m>
+* TODO Drink water
+SCHEDULED: <2026-10-02 Fri .+1d>
+* TODO One-off
+SCHEDULED: <2026-09-29 Tue>
+* TODO Taxes
+DEADLINE: <2026-09-30 Wed +1w>
+* DONE Finished routine
+SCHEDULED: <2026-09-28 Mon +1d>

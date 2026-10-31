@@ -1,0 +1,13 @@
+home/home.org	FIX/home/home.org	0
+home/home.org/Home	FIX/home/home.org	1
+home/home.org/Home/Pay the bill	FIX/home/home.org	2
+home/home.org/Home/Doctor	FIX/home/home.org	4
+home/home.org/Home/Dentist	FIX/home/home.org	6
+home/home.org/Notes	FIX/home/home.org	8
+work.org	FIX/work.org	0
+work.org/Write the report	FIX/work.org	2
+work.org/Write the report/Appendix table	FIX/work.org	4
+work.org/Hand in	FIX/work.org	6
+work.org/Overdue deadline	FIX/work.org	8
+work.org/Finished	FIX/work.org	10
+work.org/Timed meeting	FIX/work.org	12

@@ -1,0 +1,16 @@
+set-option buffer celorga_focus_targets '' 'task:23' '' '' '' '' '' '' '' ''
+set-option global celorga_focus_line 23
+set-option global celorga_focus_title 'Buy decorations'
+set-option global celorga_focus_parent 2
+set-option buffer celorga_focus_cursor 2
+--- text
+╭────────────────────────────────────────────────────────────────────╮
+│ TODO Buy decorations                             14:22 · Fri 9 Oct │
+╰────────────────────────────────────────────────────────────────────╯
+  PATH      focus.org › Personal › Plan the birthday par… :home:party:
+  EFFORT    — (set with e)
+
+  (no checklist, subtasks or log)
+
+  <ret> check/finish · F open subtask · e effort · d done · n note
+  o open in file · u parent task · q close
