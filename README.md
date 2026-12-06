@@ -1,5 +1,11 @@
 # kakoune-celorga
 
+> [!NOTE]
+> **Archived on 2026-12-06; no longer maintained.** I now use
+> [org-lsp](https://github.com/kristijanhusak/org-lsp) for Org in Kakoune.
+> See [Status: archived](#status-archived) for why, and for where this plugin
+> did well and where it fell short.
+
 Org mode in [Kakoune](https://kakoune.org), built on the
 [Celorga](https://github.com/aviaviavi/celorga) CLI: a weekly agenda, TODO
 states, checklists with progress bars, dates with repeaters, capture, refile,
@@ -44,6 +50,73 @@ Celorga does the org work (parsing, the agenda, TODO changes, planning,
 checkboxes, archive, refile, capture). The plugin adds the Kakoune side and
 fills a few gaps with small POSIX shell, awk and jq scripts, each of them
 testable without Kakoune.
+
+## Status: archived
+
+This was my everyday Org setup in Kakoune from September to November 2026.
+In November I moved to [org-lsp](https://github.com/kristijanhusak/org-lsp),
+a language server that does Org as Emacs does, which Kakoune reaches through
+[kakoune-lsp](https://github.com/kakoune-lsp/kakoune-lsp). The code here is
+as it was last used (Celorga 0.10.0, Kakoune 2026.05.21); only the
+documentation changed for the archive.
+
+### Where it did well
+
+- **Screens made for reading.** The framed agenda and the focus screen above,
+  with bars for checklists and effort, days left and days late, read better
+  than Emacs' plain agenda, which org-lsp reproduces.
+- **Doom Emacs keys**, `<ret>` that does the obvious thing at the cursor, and a
+  date prompt that shows the date it resolves to while you type.
+- **Languages.** Menus, messages and screens, day and month names included,
+  come from a catalog (Turkish ships with it), switchable in a running session
+  and independent of the system locale. org-lsp writes Emacs' English agenda
+  and has no option for day or month names.
+- **One org directory for Emacs, Kakoune and a phone.** Repeating tasks follow
+  the rules of the [Bloom](https://github.com/rrajath/bloom) Android app, so a
+  task finished on the phone and one finished in Kakoune end up the same
+  (`+1m` from 31 January gives 28 February, as in Bloom; Emacs gives 3 March).
+- **Tested without an editor.** Every script runs without Kakoune; 275 script
+  checks and 41 end-to-end tests that drive a real Kakoune through its JSON UI.
+
+### Where it fell short
+
+- **Org written twice.** Celorga does the Org work, but ten of its gaps needed
+  workarounds in the plugin's shell and awk scripts: repeaters, the planning
+  line, tag inheritance, archive targets ([below](#workarounds),
+  [docs/celorga-issues.md](docs/celorga-issues.md)). Each workaround is Org
+  logic written a second time, free to drift from Emacs and from Celorga.
+- **Gaps it could not fill.** No clocking in and out (C6); the agenda leaves
+  out headings without a TODO keyword and plain timestamps (C9).
+- **A slice of Org.** Agenda, TODO states, checklists, planning, capture,
+  refile, archive and an outline. Tables, footnotes, following links, code
+  blocks and export were out of reach.
+- **Slow steps.** Every action starts Celorga, a Node.js program, as a new
+  process, often followed by jq and awk: about 65 ms just to start, and
+  130–190 ms for a week's agenda of my files, which org-lsp writes in 5–7 ms
+  (and in the editor its server is already running).
+- **Upkeep.** 2,864 lines of kakscript, POSIX shell and awk, and 1,810 lines of
+  tests, to keep in step with a CLI before 1.0 that changed its name midway
+  ([below](#the-name-org2)).
+- **Kakoune only.** None of it helps in another editor, while org-lsp's server
+  and configuration are shared by every editor it supports, and by AI
+  assistants through its MCP server.
+
+### What I use instead
+
+org-lsp keeps all of Org in its server and checks each command against Emacs.
+In Kakoune it needs a patch to kakoune-lsp (for `window/showDocument` and the
+server's own messages) and a plugin of a few hundred lines that maps its
+highlighting and keys, asks its questions with Kakoune prompts and shows the
+agenda's days in Turkish. What I gave up: the framed screens, the focus
+screen, Bloom's repeater rules (org-lsp follows Emacs), and Turkish beyond the
+agenda.
+
+### The name org2
+
+Celorga was called org2 until October 2026 (npm `@aviaviavi/org2`) and keeps
+`org2` as the name of its file type, its grammar and an alias of its commands.
+That is why Org buffers here have the filetype `org2` and giallo needs the
+grammar as `org2.json`, and why I called this plugin "org2".
 
 ## Requirements
 
@@ -164,8 +237,9 @@ base date, today once as late, in the future at every repeat.
 
 ## Workarounds
 
-A few things Celorga does not do yet; each is reported upstream, and the
-plugin drops its workaround once Celorga handles it:
+A few things Celorga 0.10.0 does not do, which the plugin works around. Each
+is written up as an issue in [docs/celorga-issues.md](docs/celorga-issues.md)
+(by its label); they were never filed upstream:
 
 - **C1, C7** – repeaters do not advance when a task is done, and `plan set`
   drops the time, repeater and warning of a stamp: `celorga-repeat.sh`
@@ -179,9 +253,9 @@ plugin drops its workaround once Celorga handles it:
 - **C10** – capture writes an active `CAPTURED:` stamp, which Emacs and Bloom
   show as an agenda event: the plugin makes it inactive
 
-Not there yet: clocking in and out (the effort bar sums existing `CLOCK:`
-lines), and agenda entries for headings without a keyword or for plain
-timestamps.
+Out of the plugin's reach: clocking in and out (C6; the effort bar sums
+existing `CLOCK:` lines), and agenda entries for headings without a keyword
+or for plain timestamps (C9).
 
 ## Languages
 

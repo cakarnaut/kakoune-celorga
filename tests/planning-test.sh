@@ -42,7 +42,7 @@ printf '* DONE A\n%s %s\nbody\n' "$C" "$P" > "$TMP/a.org"
 "$S" "$TMP/a.org" 1 closed
 celorga todo set --status todo --file "$TMP/a.org" --pos 1 --apply > /dev/null 2>&1
 eq "reopening with celorga" "$(printf '* TODO A\n%s\nbody' "$P")" "$(cat "$TMP/a.org")"
-# Reminder: once celorga fixes it, the closed step can go (celorga issue C5)
+# Reminder: once celorga fixes it, the closed step can go (docs/celorga-issues.md: C5)
 printf '* DONE A\n%s %s\n' "$C" "$P" > "$TMP/a.org"
 celorga todo set --status todo --file "$TMP/a.org" --pos 1 --apply > /dev/null 2>&1
 if [ "$(cat "$TMP/a.org")" = "$(printf '* TODO A\n%s' "$P")" ]; then

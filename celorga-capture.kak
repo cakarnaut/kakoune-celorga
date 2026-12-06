@@ -10,7 +10,7 @@
 #   The CAPTURED stamp is made inactive: celorga writes an active one, and
 #   Emacs and the Grove phone app show an active stamp in the body as an
 #   agenda event, so every capture landed on that day's agenda (Emacs' %U
-#   is inactive). README, celorga issue C10.
+#   is inactive). docs/celorga-issues.md: C10.
 # Archive (<space> m A): moves the subtree to its archive file. Asks first:
 #   undoing touches two files, Kakoune's undo is not enough.
 # Refile (<space> m r r): moves the subtree under another heading. Targets
@@ -90,8 +90,8 @@ define-command -hidden celorga-capture-commit %{
 # --- archive --------------------------------------------------------------
 # The target comes from the file's "#+ARCHIVE: archive/%s_archive::" line
 # (Emacs org-archive-location; celorga-archive-target.sh), else FILE_archive.
-# A missing target directory is created: celorga fails instead (README,
-# celorga issue C8).
+# A missing target directory is created: celorga fails instead
+# (docs/celorga-issues.md: C8).
 declare-option -hidden str celorga_archive_target
 declare-option -hidden str celorga_archive_label
 

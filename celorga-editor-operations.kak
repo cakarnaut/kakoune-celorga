@@ -112,7 +112,7 @@ define-command -hidden -params 1.. celorga-cli %{
             set -- "$@" --line "$kak_opt_celorga_target_line"
         else
             [ "$h" -gt 0 ] || { printf 'fail %s\n' "$(kq "$kak_opt_celorga_t_no_heading")"; exit; }
-            # WORKAROUND (README, celorga issues C3, C5): "SCHEDULED:<" without a
+            # WORKAROUND (docs/celorga-issues.md: C3, C5): "SCHEDULED:<" without a
             # space confuses celorga's writers; dates on the line of CLOSED are
             # lost when a task is reopened, and when a closed task moves to
             # another closed state (DONE -> CANCELED: celorga turns the whole
@@ -124,7 +124,7 @@ define-command -hidden -params 1.. celorga-cli %{
             esac
             set -- "$@" --pos "$h"
         fi
-        # WORKAROUND (README, celorga issues C1, C7): celorga does not advance
+        # WORKAROUND (docs/celorga-issues.md: C1, C7): celorga does not advance
         # repeating tasks, and plan set drops the time, repeater and warning
         # delay of the stamp it changes.
         r=$kak_opt_celorga_dir/celorga-repeat.sh

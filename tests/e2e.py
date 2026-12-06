@@ -125,7 +125,7 @@ ret_done_with_note.files = {"a.org": "* TODO Report\nSCHEDULED: <%s>\nbody\n" % 
 @test
 def cancel_done_task_keeps_dates(o):
     # On DONE -> CANCELED celorga turned the line "CLOSED: [..] SCHEDULED: <..>
-    # DEADLINE: <..>" into a bare "CLOSED: <..>" (celorga issue C5); the result is the Grove format
+    # DEADLINE: <..>" into a bare "CLOSED: <..>" (docs/celorga-issues.md: C5); the result is the Grove format
     o.k.keys("1", "g", "<space>", "m", "t", "k", wait=0.3)        # no note screen for CANCELED
     o.wait_file("a.org", lambda t: t.startswith("* CANCELED A") and "CLOSED: [" in t, "cancelled")
     t = o.read("a.org")
@@ -157,7 +157,7 @@ ret_moves_event_date.files = {"a.org": "* Take out the trash\nSCHEDULED: <%s 19:
 def ret_reopens_done_task_keeps_date(o):
     # Doom: <ret> on a finished task makes it TODO again, no note screen. On the
     # Emacs line "CLOSED: [..] SCHEDULED: <..>" celorga dropped the date too
-    # (celorga issue C5; celorga-fix-planning.sh closed).
+    # (docs/celorga-issues.md: C5; celorga-fix-planning.sh closed).
     o.k.keys("1", "g", "<ret>")
     o.wait_file("a.org", lambda t: t.startswith("* TODO Report"), "reopened")
     eq("* TODO Report\nSCHEDULED: <2026-10-11 Sun>\nbody\n", o.read("a.org"), "date kept, CLOSED gone")
@@ -244,7 +244,7 @@ ret_advances_repeating_task.files = {"a.org": "* TODO Workout\nSCHEDULED: <%s 07
 
 @test
 def reschedule_keeps_repeater_and_time(o):
-    # celorga plan set dropped the time, the repeater and the warning (celorga issue C7)
+    # celorga plan set dropped the time, the repeater and the warning (docs/celorga-issues.md: C7)
     o.k.keys("1", "g", "<space>", "m", "d", "s", wait=0.5)
     o.k.type("+3")
     o.k.keys("<ret>")

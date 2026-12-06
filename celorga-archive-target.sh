@@ -8,7 +8,7 @@
 # ignored -- celorga writes to the top level of the archive file. Without
 # the line, or with an empty file part, the default FILE_archive (the
 # default of Emacs and celorga).
-# WORKAROUND (README, celorga issue C8): celorga does not read #+ARCHIVE.
+# WORKAROUND (docs/celorga-issues.md: C8): celorga does not read #+ARCHIVE.
 set -eu
 
 file=$1

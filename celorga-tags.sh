@@ -2,7 +2,7 @@
 # celorga-tags.sh CORPUS_JSON
 #
 # Computes the tag inheritance of Emacs (org-use-tag-inheritance t, the
-# default). WORKAROUND (README, celorga issue C4): celorga gives only the
+# default). WORKAROUND (docs/celorga-issues.md: C4): celorga gives only the
 # own tags of a heading in agenda/compile and ignores #+FILETAGS.
 #
 # Input: the output of "celorga compile corpus --format json" (a file).

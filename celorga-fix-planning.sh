@@ -1,7 +1,7 @@
 #!/bin/sh
 # celorga-fix-planning.sh FILE LINE [closed|merge]
 #
-# WORKAROUND (README, celorga issues C3, C5): remove when celorga fixes them.
+# WORKAROUND (docs/celorga-issues.md: C3, C5): remove when celorga fixes them.
 # In the planning lines of the heading at or above LINE:
 #   - turns "SCHEDULED:<" / "DEADLINE:<" / "CLOSED:<" without a space into
 #     "X: <". The celorga reader knows the spaceless form, its writers do

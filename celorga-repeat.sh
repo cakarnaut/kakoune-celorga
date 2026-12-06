@@ -4,7 +4,7 @@
 # celorga-repeat.sh extras FILE LINE KIND
 # celorga-repeat.sh restore FILE LINE KIND EXTRAS
 #
-# WORKAROUND (README, celorga issues C1, C7): celorga does not advance a
+# WORKAROUND (docs/celorga-issues.md: C1, C7): celorga does not advance a
 # repeating task when it is done; plan set also drops the time, repeater
 # and warning delay of the stamp.
 #
