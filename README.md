@@ -1,10 +1,12 @@
 # kakoune-celorga
 
 > [!NOTE]
-> **Archived on 2026-12-06; no longer maintained.** I now use
-> [org-lsp](https://github.com/kristijanhusak/org-lsp) for Org in Kakoune.
-> See [Status: archived](#status-archived) for why, and for where this plugin
-> did well and where it fell short.
+> **Archived on 2026-12-06; no longer maintained.** This is everything I
+> wrote while integrating [Celorga](https://github.com/aviaviavi/celorga) into
+> Kakoune: the plugin, its tests, and the issues I drafted along the way. The
+> integration took more work than I could keep up with, and once I moved to
+> [org-lsp](https://github.com/kristijanhusak/org-lsp) I no longer needed any
+> of it. [Status: archived](#status-archived) tells the story.
 
 Org mode in [Kakoune](https://kakoune.org), built on the
 [Celorga](https://github.com/aviaviavi/celorga) CLI: a weekly agenda, TODO
@@ -53,12 +55,50 @@ testable without Kakoune.
 
 ## Status: archived
 
-This was my everyday Org setup in Kakoune from September to November 2026.
-In November I moved to [org-lsp](https://github.com/kristijanhusak/org-lsp),
-a language server that does Org as Emacs does, which Kakoune reaches through
-[kakoune-lsp](https://github.com/kakoune-lsp/kakoune-lsp). The code here is
-as it was last used (Celorga 0.10.0, Kakoune 2026.05.21); only the
-documentation changed for the archive.
+I integrated Celorga into Kakoune and used it every day from September to
+November 2026. It worked, but it kept asking more of the editor side than I
+could keep up with: what Celorga gives an editor like Kakoune is a CLI and a
+language server, and most of what makes Org usable in an editor was left to
+the integration. This repository is what that took: 2,864 lines of
+kakscript, POSIX shell and awk, 1,810 lines of tests, and twelve issue
+write-ups for the gaps I ran into.
+
+In November I found [org-lsp](https://github.com/kristijanhusak/org-lsp), a
+language server that does Org as Emacs does and leaves the editor only a thin
+layer. With it, nearly everything here turned out to be unnecessary, so I
+moved and archived this repository as it was (Celorga 0.10.0, Kakoune
+2026.05.21); only the documentation changed. Celorga has moved on since
+(0.10.3 when this was archived), so some of what follows may no longer hold.
+
+### Why the integration was so much work
+
+- **The editor draws everything.** Celorga answers on the command line; the
+  agenda, the focus screen, the outline, capture and the date prompt are all
+  drawn by the plugin, with awk and jq.
+- **Every step is a new process.** Each action starts Celorga, a Node.js
+  program, often followed by jq and awk: about 65 ms just to start, and
+  130–190 ms for a week's agenda of my files. org-lsp writes the same agenda
+  in 5–7 ms, and in the editor its server is already running.
+- **Gaps filled by writing Org a second time.** Ten things Celorga 0.10.0 does
+  not do (repeaters, the planning line, tag inheritance, archive targets…)
+  needed workarounds in the plugin's shell and awk scripts
+  ([Workarounds](#workarounds), [docs/celorga-issues.md](docs/celorga-issues.md)),
+  logic free to drift from Emacs and from Celorga. Two could not be filled at
+  all: clocking in and out (C6), and agenda entries for headings without a
+  TODO keyword (C9).
+- **The language server could do little for Kakoune.** In September it
+  crashed kak-lsp as it started
+  ([aviaviavi/celorga#573](https://github.com/aviaviavi/celorga/issues/573));
+  the maintainer fixed that the next day, and a second problem with a new
+  release right after. By 0.9.0, though, completion and code actions came
+  back empty and go-to-definition found nothing in the body, so the plugin
+  did all its editing through the CLI.
+- **A moving target.** Celorga was still before 1.0: it changed its name midway
+  ([below](#the-name-org2)), and each release meant checking the plugin and its
+  tests against it again.
+- **And still a slice of Org.** Agenda, TODO states, checklists, planning,
+  capture, refile, archive and an outline. Tables, footnotes, following links,
+  code blocks and export stayed out of reach.
 
 ### Where it did well
 
@@ -78,38 +118,18 @@ documentation changed for the archive.
 - **Tested without an editor.** Every script runs without Kakoune; 275 script
   checks and 41 end-to-end tests that drive a real Kakoune through its JSON UI.
 
-### Where it fell short
-
-- **Org written twice.** Celorga does the Org work, but ten of its gaps needed
-  workarounds in the plugin's shell and awk scripts: repeaters, the planning
-  line, tag inheritance, archive targets ([below](#workarounds),
-  [docs/celorga-issues.md](docs/celorga-issues.md)). Each workaround is Org
-  logic written a second time, free to drift from Emacs and from Celorga.
-- **Gaps it could not fill.** No clocking in and out (C6); the agenda leaves
-  out headings without a TODO keyword and plain timestamps (C9).
-- **A slice of Org.** Agenda, TODO states, checklists, planning, capture,
-  refile, archive and an outline. Tables, footnotes, following links, code
-  blocks and export were out of reach.
-- **Slow steps.** Every action starts Celorga, a Node.js program, as a new
-  process, often followed by jq and awk: about 65 ms just to start, and
-  130–190 ms for a week's agenda of my files, which org-lsp writes in 5–7 ms
-  (and in the editor its server is already running).
-- **Upkeep.** 2,864 lines of kakscript, POSIX shell and awk, and 1,810 lines of
-  tests, to keep in step with a CLI before 1.0 that changed its name midway
-  ([below](#the-name-org2)).
-- **Kakoune only.** None of it helps in another editor, while org-lsp's server
-  and configuration are shared by every editor it supports, and by AI
-  assistants through its MCP server.
-
 ### What I use instead
 
-org-lsp keeps all of Org in its server and checks each command against Emacs.
-In Kakoune it needs a patch to kakoune-lsp (for `window/showDocument` and the
-server's own messages) and a plugin of a few hundred lines that maps its
-highlighting and keys, asks its questions with Kakoune prompts and shows the
-agenda's days in Turkish. What I gave up: the framed screens, the focus
-screen, Bloom's repeater rules (org-lsp follows Emacs), and Turkish beyond the
-agenda.
+org-lsp keeps all of Org in its server and checks each command against Emacs;
+the editor only starts it, maps its highlighting and keys, and asks its
+questions. My Kakoune side is a plugin of about 850 lines (kakscript and a
+Python helper) and a 170-line patch to kakoune-lsp, for `window/showDocument`
+and the server's own messages, in place of the 2,864 lines here. Its server
+and configuration also serve other editors, and AI assistants through its MCP
+server, where none of this helps outside Kakoune.
+
+What I gave up: the framed screens, the focus screen, Bloom's repeater rules
+(org-lsp follows Emacs), and Turkish beyond the agenda.
 
 ### The name org2
 

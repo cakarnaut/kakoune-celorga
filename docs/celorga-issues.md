@@ -5,10 +5,12 @@ The gaps the plugin works around (or could not), written up as issues for
 [giallo.kak](https://github.com/yukaii/giallo.kak). The labels (`C1`, `C8`,
 `G11`…) are the ones the code and the README refer to.
 
-**They were never filed.** Each was checked against Celorga 0.10.0 and
-giallo.kak 0.4.0 on 2026-10-31, and upstream was searched for duplicates the
-same day, but the plugin was archived before they were posted. They are kept
-here as a record; anyone may file or reuse them. The examples are made up.
+**They were never filed.** I wrote them while integrating Celorga, checked
+each against Celorga 0.10.0 and giallo.kak 0.4.0 on 2026-10-31, and searched
+upstream for duplicates the same day. Then I moved to org-lsp and no longer
+needed them, so they stayed here. Celorga has moved on since (0.10.3 when
+this was archived) and may have fixed some of them; anyone may check, file
+or reuse them. The examples are made up.
 
 Each section names the repository, the title and the body as it would have
 been posted. They are in the order they would have been filed, those that
