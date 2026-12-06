@@ -8,8 +8,8 @@ The gaps the plugin works around (or could not), written up as issues for
 **They were never filed.** I wrote them while integrating Celorga, checked
 each against Celorga 0.10.0 and giallo.kak 0.4.0 on 2026-10-31, and searched
 upstream for duplicates the same day. Then I moved to org-lsp and no longer
-needed them, so they stayed here. Celorga has moved on since (0.10.3 when
-this was archived) and may have fixed some of them; anyone may check, file
+needed them, so they stayed here. Celorga has kept improving since (0.10.3
+when this was archived) and may have fixed some of them; anyone may check, file
 or reuse them. The examples are made up.
 
 Each section names the repository, the title and the body as it would have

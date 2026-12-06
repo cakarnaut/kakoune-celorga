@@ -56,49 +56,54 @@ testable without Kakoune.
 ## Status: archived
 
 I integrated Celorga into Kakoune and used it every day from September to
-November 2026. It worked, but it kept asking more of the editor side than I
-could keep up with: what Celorga gives an editor like Kakoune is a CLI and a
-language server, and most of what makes Org usable in an editor was left to
-the integration. This repository is what that took: 2,864 lines of
-kakscript, POSIX shell and awk, 1,810 lines of tests, and twelve issue
-write-ups for the gaps I ran into.
+November 2026, and it served me well. Celorga does the Org work in its CLI
+and its language server and leaves the editing experience to each editor's
+integration. Kakoune had none yet, so I built mine from scratch, with screens,
+prompts and keys of its own, and it grew into more than I could maintain on
+my own: 2,864 lines of kakscript, POSIX shell and awk, 1,810 lines of tests,
+and twelve issue write-ups for things I ran into along the way.
 
-In November I found [org-lsp](https://github.com/kristijanhusak/org-lsp), a
-language server that does Org as Emacs does and leaves the editor only a thin
-layer. With it, nearly everything here turned out to be unnecessary, so I
-moved and archived this repository as it was (Celorga 0.10.0, Kakoune
-2026.05.21); only the documentation changed. Celorga has moved on since
-(0.10.3 when this was archived), so some of what follows may no longer hold.
+In November I tried [org-lsp](https://github.com/kristijanhusak/org-lsp), a
+language server that does Org as Emacs does and keeps nearly all of the work
+in the server. It suited the way I use Kakoune, and with it I no longer
+needed what I had built here, so I moved and archived this repository as it
+was (Celorga 0.10.0, Kakoune 2026.05.21); only the documentation changed.
+Celorga has kept improving since (0.10.3 when this was archived), so some of
+what follows may no longer hold.
 
-### Why the integration was so much work
+### What made it a lot of work
 
-- **The editor draws everything.** Celorga answers on the command line; the
-  agenda, the focus screen, the outline, capture and the date prompt are all
-  drawn by the plugin, with awk and jq.
-- **Every step is a new process.** Each action starts Celorga, a Node.js
-  program, often followed by jq and awk: about 65 ms just to start, and
-  130–190 ms for a week's agenda of my files. org-lsp writes the same agenda
-  in 5–7 ms, and in the editor its server is already running.
-- **Gaps filled by writing Org a second time.** Ten things Celorga 0.10.0 does
-  not do (repeaters, the planning line, tag inheritance, archive targets…)
-  needed workarounds in the plugin's shell and awk scripts
-  ([Workarounds](#workarounds), [docs/celorga-issues.md](docs/celorga-issues.md)),
-  logic free to drift from Emacs and from Celorga. Two could not be filled at
-  all: clocking in and out (C6), and agenda entries for headings without a
-  TODO keyword (C9).
-- **The language server could do little for Kakoune.** In September it
-  crashed kak-lsp as it started
+Most of it came from how I chose to build the plugin rather than from
+Celorga itself:
+
+- **Drawing every screen myself.** The agenda, the focus screen, the outline,
+  capture and the date prompt are drawn by the plugin from Celorga's output,
+  with awk and jq.
+- **Calling the CLI for each step.** The plugin starts Celorga, a Node.js
+  program, for every action, often followed by jq and awk: about 65 ms to
+  start, and 130–190 ms for a week's agenda of my files. A long-running
+  server avoids that cost; I did not build the plugin that way.
+- **Filling gaps in the plugin.** Ten things Celorga 0.10.0 did not do yet
+  (repeaters, the planning line, tag inheritance, archive targets…) I worked
+  around in shell and awk ([Workarounds](#workarounds)), which meant keeping
+  a second copy of some Org rules. Two I could not work around: clocking in
+  and out (C6), and agenda entries for headings without a TODO keyword (C9).
+  I wrote each up as an issue ([docs/celorga-issues.md](docs/celorga-issues.md))
+  in case they are useful.
+- **An early language server for Kakoune.** In September Celorga's server
+  crashed kak-lsp at startup
   ([aviaviavi/celorga#573](https://github.com/aviaviavi/celorga/issues/573));
-  the maintainer fixed that the next day, and a second problem with a new
-  release right after. By 0.9.0, though, completion and code actions came
-  back empty and go-to-definition found nothing in the body, so the plugin
-  did all its editing through the CLI.
-- **A moving target.** Celorga was still before 1.0: it changed its name midway
-  ([below](#the-name-org2)), and each release meant checking the plugin and its
-  tests against it again.
-- **And still a slice of Org.** Agenda, TODO states, checklists, planning,
-  capture, refile, archive and an outline. Tables, footnotes, following links,
-  code blocks and export stayed out of reach.
+  the maintainer fixed it the next day, and the next problem right after with
+  a new release. In October (0.9.0) completion, code actions and
+  go-to-definition in the body did not return results in Kakoune yet, so the
+  plugin did its editing through the CLI.
+- **Keeping up with a young project.** Celorga was moving quickly before 1.0
+  and even changed its name along the way ([below](#the-name-org2)); I
+  re-checked the plugin and its tests against each release.
+- **Only part of Org.** My plugin covered the agenda, TODO states,
+  checklists, planning, capture, refile, archive and an outline; tables,
+  footnotes, following links, code blocks and export were beyond what I
+  built.
 
 ### Where it did well
 
@@ -137,6 +142,14 @@ Celorga was called org2 until October 2026 (npm `@aviaviavi/org2`) and keeps
 `org2` as the name of its file type, its grammar and an alias of its commands.
 That is why Org buffers here have the filetype `org2` and giallo needs the
 grammar as `org2.json`, and why I called this plugin "org2".
+
+### Thanks
+
+To Celorga's maintainer and contributors: for Celorga, for answering and
+fixing things so quickly when I reported them, and for an Org toolkit that a
+plugin like this could stand on. The issue write-ups in
+[docs/celorga-issues.md](docs/celorga-issues.md) are offered in the same
+spirit, in case any of them helps.
 
 ## Requirements
 
@@ -257,8 +270,8 @@ base date, today once as late, in the future at every repeat.
 
 ## Workarounds
 
-A few things Celorga 0.10.0 does not do, which the plugin works around. Each
-is written up as an issue in [docs/celorga-issues.md](docs/celorga-issues.md)
+A few things Celorga 0.10.0 did not do yet, which the plugin works around.
+Each is written up as an issue in [docs/celorga-issues.md](docs/celorga-issues.md)
 (by its label); they were never filed upstream:
 
 - **C1, C7** – repeaters do not advance when a task is done, and `plan set`
